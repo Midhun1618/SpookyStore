@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spooky Store</string>
+    <string name="title">SPOOKY STORE</string>
+    <string name="subtitle">Sorting Magical Shelf of a Witch</string>
+    <string name="moves">Moves: %1$d</string>
+    <string name="instruction">Gather each kind of item into one connected group</string>
+    <string name="restart">Restart</string>
+    <string name="new_shelf">New Shelf</string>
+    <string name="help_tap">Tap an item, then a neighbour to swap</string>
+    <string name="help_swipe">or swipe one step up, down, left or right</string>
+    <string name="victory_title">Shelf Sorted!</string>
+    <string name="victory_message">The witch is delighted</string>
+    <string name="victory_moves">Completed in %1$d moves</string>
+    <string name="play_again">Play Again</string>
+</resources>
