@@ -24,12 +24,23 @@ class PuzzleGenerator(private val random: Random = Random.Default) {
      * cells are neighbours, so every run is a connected group, often with an irregular shape.
      */
     fun solvedArrangement(): List<MagicalItem> {
-        val run = MagicalItem.values().toList()
-            .shuffled(random)
-            .flatMap { item -> List(item.copies) { item } }
+        val run = randomCounts().flatMap { (item, copies) -> List(copies) { item } }
         val cells = MutableList(Board.CELL_COUNT) { run[0] }
         randomPath().forEachIndexed { i, cell -> cells[cell.index] = run[i] }
         return cells
+    }
+
+    /** Picks which kinds appear and how many of each. The counts always fill the shelf. */
+    private fun randomCounts(): List<Pair<MagicalItem, Int>> {
+        val kinds = MagicalItem.values().toList()
+            .shuffled(random)
+            .take(random.nextInt(MIN_KINDS, MagicalItem.values().size + 1))
+        val counts = IntArray(kinds.size) { MIN_COPIES }
+        repeat(Board.CELL_COUNT - counts.sum()) {
+            val open = counts.indices.filter { counts[it] < MAX_COPIES }
+            counts[open.random(random)]++
+        }
+        return kinds.mapIndexed { i, item -> item to counts[i] }
     }
 
     /** Starts with a zig-zag path and randomises it with "backbite" moves. */
@@ -69,6 +80,9 @@ class PuzzleGenerator(private val random: Random = Random.Default) {
     companion object {
         const val MIN_SWAPS = 100
         const val MAX_SWAPS = 200
+        const val MIN_KINDS = 5
+        const val MIN_COPIES = 2
+        const val MAX_COPIES = 6
         private const val PATH_SHUFFLES = 500
     }
 }

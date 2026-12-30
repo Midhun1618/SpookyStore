@@ -1,26 +1,19 @@
 package com.voxcom.spookystore
 
 /**
- * Definition of every object on the shelf. It holds no drawing code, so emoji can later be
- * replaced with custom artwork (for example by adding a drawable id) without touching game logic.
+ * Definition of every object on the shelf.
  *
  * @param copies how many of this item are on the shelf; all copies together must total 25.
- * @param fallbackEmoji used on devices whose font has no glyph for [emoji].
  * @param tint ARGB colour of the cell behind the item, to help tell kinds apart.
+ * @param images artwork for this kind; copies on the shelf take turns using them.
  */
-enum class MagicalItem(
-    val emoji: String,
-    val copies: Int,
-    val tint: Long,
-    val fallbackEmoji: String = emoji,
-) {
-    // The test tube only exists from Android 9, so older phones show the alembic instead.
-    POTION("\uD83E\uDDEA", 2, 0xFFCDE7D8, fallbackEmoji = "\u2697\uFE0F"),
-    MUSHROOM("\uD83C\uDF44", 3, 0xFFF3CFC6),
-    CRYSTAL("\uD83D\uDC8E", 4, 0xFFC9DFF2),
-    SKULL("\uD83D\uDC80", 2, 0xFFD9D3DF),
-    CANDLE("\uD83D\uDD6F\uFE0F", 3, 0xFFF6E3A8),
-    SPELLBOOK("\uD83D\uDCD6", 4, 0xFFD9BFA3),
-    FROG("\uD83D\uDC38", 3, 0xFFF1C9E0),
-    HERB("\uD83C\uDF3F", 4, 0xFFE4E9B8),
+enum class MagicalItem(val copies: Int, val tint: Long, val images: IntArray) {
+    POTION(2, 0xFFCDE7D8, intArrayOf(R.drawable.p1, R.drawable.p2)),
+    MUSHROOM(3, 0xFFF3CFC6, intArrayOf(R.drawable.m1, R.drawable.m2, R.drawable.m3, R.drawable.m4)),
+    CRYSTAL(4, 0xFFC9DFF2, intArrayOf(R.drawable.cr1, R.drawable.cr2, R.drawable.cr3, R.drawable.cr4)),
+    SKULL(2, 0xFFD9D3DF, intArrayOf(R.drawable.s1, R.drawable.s2)),
+    CANDLE(3, 0xFFF6E3A8, intArrayOf(R.drawable.cd1, R.drawable.cd2, R.drawable.cd3)),
+    SPELLBOOK(4, 0xFFD9BFA3, intArrayOf(R.drawable.b1, R.drawable.b2, R.drawable.b3, R.drawable.b4)),
+    FROG(3, 0xFFF1C9E0, intArrayOf(R.drawable.f1, R.drawable.f2, R.drawable.f3)),
+    HERB(4, 0xFFE4E9B8, intArrayOf(R.drawable.l1, R.drawable.l2, R.drawable.l3)),
 }
